@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+   <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w8mofkvwzr");
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="thumbnail"
+      property="og:image"
+      content="https://microsoft.github.io/cat/images/powercattools.png"
+    />
+    <meta name="thumbnail" property="og:image:width" content="1200" />
+    <meta name="thumbnail" property="og:image:height" content="1200" />
+    <meta property="og:image:alt" content="CAT Agent Platform Advisor (日本語)" />
+    <meta
+      name="title"
+      property="og:title"
+      content="エージェントプラットフォームアドバイザー (日本語)"
+    />
+    <meta
+      name="description"
+      property="og:description"
+      content="構築したいものについていくつかの質問に答えると、シナリオに最適な Microsoft エージェント プラットフォームをおすすめします。"
+    />
+    <meta
+      name="url"
+      property="og:url"
+      content="https://microsoft.github.io/cat/agent-platform-advisor/index.html"
+    />
+    <meta name="type" property="og:type" content="article" />
+    <meta
+      name="site_name"
+      property="og:site_name"
+      content="エージェントプラットフォームアドバイザー (日本語)"
+    />
+    <meta name="locale" property="og:locale" content="ja_JP" />
+    <meta name="author" property="og:author" content="Microsoft CAT" />
+    <meta name="publish_date" property="og:publish_date" content="2025-10-31" />
+    <meta name="description" content="構築したいものについていくつかの質問に答えると、シナリオに最適な Microsoft エージェント プラットフォームをおすすめします。" />
+  <title>エージェントプラットフォームアドバイザー (日本語)</title>
+  <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
+
+    <!-- Prevent flash of wrong theme -->
+    <script>
+      (function () {
+        var t = localStorage.getItem('cat-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./assets/apa.css">
+  </head>
+  <body>
+    <!-- Progress bar -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <div class="logo-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 1.5a.75.75 0 0 1 .75.75 8.25 8.25 0 0 0 8.25 8.25.75.75 0 0 1 0 1.5 8.25 8.25 0 0 0-8.25 8.25.75.75 0 0 1-1.5 0 8.25 8.25 0 0 0-8.25-8.25.75.75 0 0 1 0-1.5 8.25 8.25 0 0 0 8.25-8.25A.75.75 0 0 1 12 1.5zM5.625 15a.375.375 0 0 1 .375.375 3.375 3.375 0 0 0 3.375 3.375.375.375 0 0 1 0 .75A3.375 3.375 0 0 0 6 22.875a.375.375 0 0 1-.75 0A3.375 3.375 0 0 0 1.875 19.5a.375.375 0 0 1 0-.75A3.375 3.375 0 0 0 5.25 15.375.375.375 0 0 1 5.625 15z"/>
+              </svg>
+            </div>
+            <a class="logo-text" id="logo-home-link" href="#" aria-label="スタート ページへ戻る">Agent Platform Advisor</a>
+          </div>
+          <div id="progress-bar"><!-- rendered by JS --></div>
+          <div class="header-actions">
+            <button class="theme-toggle" id="theme-toggle" aria-label="カラー テーマを切り替える">
+              <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+            </button>
+            <div class="nav-menu" id="nav-menu">
+              <button class="nav-menu-toggle" id="nav-menu-toggle" aria-label="ドキュメント メニューを開く" aria-expanded="false" aria-controls="nav-menu-dropdown">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+              </button>
+              <div class="nav-menu-dropdown" id="nav-menu-dropdown" role="menu">
+                <a class="nav-menu-item" href="https://github.com/microsoft/AgentPlatformAdvisor/blob/main/README.md" target="_blank" rel="noopener" role="menuitem">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  README
+                </a>
+                <a class="nav-menu-item" href="https://github.com/microsoft/AgentPlatformAdvisor/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener" role="menuitem">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                  変更履歴
+                </a>
+                <a class="nav-menu-item" href="https://github.com/microsoft/AgentPlatformAdvisor/blob/main/docs/FLOWCHART.md" target="_blank" rel="noopener" role="menuitem">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  フローチャート
+                </a>
+                <a class="nav-menu-item" href="https://github.com/microsoft/AgentPlatformAdvisor/blob/main/docs/SCORING.md" target="_blank" rel="noopener" role="menuitem">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  スコアリング
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container main-container">
+        <div id="loading-section"  class="fade-in">
+          <div class="status-section">
+            <div class="status-icon">⏳</div>
+            <p class="status-text">アドバイザー データを読み込んでいます…</p>
+          </div>
+        </div>
+        <div id="error-section"    class="fade-in hidden">
+          <div class="card">
+            <div class="card-content error-content">
+              <div class="status-icon">⚠️</div>
+              <h2 class="error-heading">アドバイザーを読み込めませんでした</h2>
+              <p id="error-message" class="error-message"></p>
+              <button class="btn btn-primary" onclick="boot()">再試行</button>
+            </div>
+          </div>
+        </div>
+        <div id="welcome-section"  class="fade-in hidden"><div class="card">
+  <div class="card-content card-content--centered">
+    <div class="welcome-icon-wrapper">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="var(--primary)" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 1.5a.75.75 0 0 1 .75.75 8.25 8.25 0 0 0 8.25 8.25.75.75 0 0 1 0 1.5 8.25 8.25 0 0 0-8.25 8.25.75.75 0 0 1-1.5 0 8.25 8.25 0 0 0-8.25-8.25.75.75 0 0 1 0-1.5 8.25 8.25 0 0 0 8.25-8.25A.75.75 0 0 1 12 1.5zM5.625 15a.375.375 0 0 1 .375.375 3.375 3.375 0 0 0 3.375 3.375.375.375 0 0 1 0 .75A3.375 3.375 0 0 0 6 22.875a.375.375 0 0 1-.75 0A3.375 3.375 0 0 0 1.875 19.5a.375.375 0 0 1 0-.75A3.375 3.375 0 0 0 5.25 15.375.375.375 0 0 1 5.625 15z"/>
+      </svg>
+    </div>
+    <h1 class="welcome-heading">
+      Agent Platform Advisor
+    </h1>
+    <p class="welcome-description">
+      構築したいものについていくつかの質問に答えていただければ、それを構築するのに最適な Microsoft プラットフォームをおすすめします。
+    </p>
+    <div class="platform-grid">
+      <div class="platform-preview">
+        <div class="platform-preview-icon">
+          <img src="images/m365-copilot-logo.png" alt="Microsoft 365 Copilot" class="platform-preview-img">
+        </div>
+        <h3 class="platform-preview-title">Microsoft 365 Copilot</h3>
+      </div>
+      <div class="platform-preview">
+        <div class="platform-preview-icon">
+          <img src="images/copilot.png" alt="Agent Builder" class="platform-preview-img">
+        </div>
+        <h3 class="platform-preview-title">Agent Builder</h3>
+      </div>
+      <div class="platform-preview">
+        <div class="platform-preview-icon">
+          <img src="images/copilot-studio.png" alt="Copilot Studio" class="platform-preview-img">
+        </div>
+        <h3 class="platform-preview-title">Copilot Studio</h3>
+      </div>
+      <div class="platform-preview">
+        <div class="platform-preview-icon">
+          <img src="images/foundry.svg" alt="Microsoft Foundry" class="platform-preview-img">
+        </div>
+        <h3 class="platform-preview-title">Microsoft Foundry</h3>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg" id="start-btn">
+      はじめる <span class="icon icon-chevron-right"></span>
+    </button>
+  </div>
+</div></div>
+        <div id="prescreen-section" class="fade-in hidden"><div class="card">
+  <div class="card-content card-content--centered">
+    <h2 class="prescreen-heading">
+      どこから始めますか?
+    </h2>
+    <p class="prescreen-description">
+      出発点を選択してください。最適なおすすめを作成するために利用します。
+    </p>
+    <div class="options-list">
+      <div class="option-card prescreen-option prescreen-option--builtin" id="prescreen-yes" role="button" tabindex="0" onclick="handlePrescreenYes()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePrescreenYes()}">
+        <div class="prescreen-option-icon prescreen-option-icon--builtin">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="option-content">
+          <div class="option-label">
+            Microsoft 365 Copilot の組み込み機能から始めたい
+          </div>
+          <div class="option-description">
+            Cowork や組み込みエージェントなど、Microsoft 365 で利用できる機能を見てみましょう
+          </div>
+        </div>
+      </div>
+      <div class="option-card prescreen-option prescreen-option--custom" id="prescreen-no" role="button" tabindex="0" onclick="handlePrescreenNo()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePrescreenNo()}">
+        <div class="prescreen-option-icon prescreen-option-icon--custom">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div class="option-content">
+          <div class="option-label">
+            特定の要件でカスタム エージェントを構築したい
+          </div>
+          <div class="option-description">
+            簡単な質問にお答えいただくと、シナリオに合ったエージェントのアプローチをおすすめします
+          </div>
+        </div>
+      </div>
+      <div class="option-card prescreen-option prescreen-option--explore" id="prescreen-explore" role="button" tabindex="0" onclick="handlePrescreenExplore()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePrescreenExplore()}">
+        <div class="prescreen-option-icon prescreen-option-icon--explore">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        </div>
+        <div class="option-content">
+          <div class="option-label">
+            エージェントで何ができるかを知りたい
+          </div>
+          <div class="option-description">
+            4 つのプラットフォームすべてを眺め、それぞれがどのシナリオ向けに設計されているかを理解します
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+        <div id="exploration-section" class="fade-in hidden"><div class="card">
+  <div class="card-content card-content--centered">
+    <a href="#" class="exploration-back" onclick="showSection('prescreen-section');pushState('prescreen-section');return false">← 選択肢に戻る</a>
+    <h2 class="welcome-heading" style="font-size:32px">Microsoft エージェント プラットフォームを見る</h2>
+    <p class="welcome-description">シナリオに合うものを決める前に、各プラットフォームが何を提供しているかを確認してください。</p>
+    <div class="exploration-grid" id="exploration-grid"></div>
+    <div class="exploration-cta">
+      <h3 class="exploration-cta-heading">どれが合うか分からない? 診断でおすすめします</h3>
+      <button class="btn btn-primary btn-lg" onclick="handlePrescreenNo()">診断を開始 →</button>
+    </div>
+  </div>
+</div></div>
+        <div id="assessment-section" class="fade-in hidden"><div class="card">
+  <div class="card-content">
+    <div id="question-counter" class="question-counter"></div>
+    <h2 class="question-title" id="question-title"></h2>
+    <p class="question-subtitle" id="question-subtitle"></p>
+    <div class="options-list" id="options-list"></div>
+    <div class="center assessment-nav">
+      <button class="btn btn-ghost" id="prev-btn">
+        <span class="icon icon-chevron-left"></span> 戻る
+      </button>
+      <button class="btn btn-primary" id="next-btn" disabled>
+        次へ <span class="icon icon-chevron-right"></span>
+      </button>
+    </div>
+  </div>
+</div></div>
+        <div id="recommendation-section" class="fade-in hidden">
+          <nav id="rec-nav" class="rec-nav" style="display:none">
+            <a href="javascript:void(0)" onclick="document.getElementById('rec-primary-card').scrollIntoView({behavior:'smooth',block:'start'})">おすすめ</a>
+            <span class="rec-nav-sep">·</span>
+            <a href="javascript:void(0)" id="rec-nav-also" style="display:none" onclick="document.getElementById('rec-second-card').scrollIntoView({behavior:'smooth',block:'start'})">あわせて検討</a>
+            <span class="rec-nav-sep" id="rec-nav-also-sep" style="display:none">·</span>
+            <a href="javascript:void(0)" id="rec-nav-scores" onclick="document.getElementById('rec-score-comparison').scrollIntoView({behavior:'smooth',block:'start'})">スコアの内訳</a>
+          </nav>
+          <div id="rec-cross-notes" class="cross-notes hidden"></div>
+          <div id="rec-primary-card"></div>
+          <div id="rec-pair-banner" class="pair-banner hidden"></div>
+          <div id="rec-second-label" class="second-label hidden"></div>
+          <div id="rec-second-card"></div>
+          <div class="center">
+            <button id="rec-score-toggle" class="btn btn-ghost score-toggle hidden" onclick="toggleScoreComparison()">
+              スコアの根拠を見る <span class="score-toggle-chevron">▾</span>
+            </button>
+          </div>
+          <div id="rec-score-comparison" class="score-comparison hidden"></div>
+
+          <div id="rec-fasttrack-prompt" class="hidden fasttrack-prompt">
+            <p class="fasttrack-text">
+              さらにカスタマイズが必要な場合は、フル診断をお試しください
+            </p>
+            <button class="btn btn-secondary" onclick="startFullAssessment()">
+              フル診断を受ける
+            </button>
+          </div>
+          <div id="decision-card" class="decision-card-meta-section fade-in" style="display:none" role="region" aria-label="おすすめのまとめ">
+            <p id="decision-card-context" class="decision-card-context" style="display:none">
+              このおすすめは、Agent Platform Advisor が特定のシナリオ回答に基づいて生成したものです。
+              <a href="javascript:void(0)" onclick="restart()">あなた自身の診断を受ける →</a>
+            </p>
+            <div id="decision-card-banner" class="decision-card-banner" style="display:none" role="status" aria-live="polite"></div>
+            <div id="decision-card-drift" class="decision-card-drift" style="display:none"></div>
+          </div>
+          <div class="center rec-actions">
+            <button class="btn btn-ghost" onclick="restart()">
+              ↩ 最初からやり直す
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="footer">
+      作成:
+      <a href="https://www.linkedin.com/in/rstandefer/">Robert Standefer</a>&amp; <a href="https://aka.ms/wearecat">Microsoft Copilot Acceleration Team</a>
+      日本語化:
+      <a href="https://www.linkedin.com/in/taikiyoshida/">吉田 大貴</a>
+      <p>問題が発生した場合は、
+        <a href="https://github.com/microsoft/cat/issues/new">Issue を作成</a>してください。
+      </p>
+    </div>
+
+    <!-- CDN + scripts here -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+    <script src="./assets/apa.js"></script>
+  </body>
+</html>

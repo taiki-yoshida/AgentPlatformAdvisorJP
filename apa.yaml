@@ -1,0 +1,523 @@
+################################################################################
+# Microsoft Agent Platform Advisor — スコアリング マトリックス
+# プラットフォーム: Agent Builder (agent_builder)、Microsoft 365 Copilot (m365_copilot)、
+#                  Copilot Studio (copilot_studio)、Microsoft Foundry (foundry)
+#
+# スコア スケール: 0 = 適合しない · 1 = 弱い · 2 = 中程度 · 3 = 強い
+# プラットフォームあたりの最大スコア: 15 (5 問 × 最大 3)
+################################################################################
+
+meta:
+  version: "1.1"
+  platforms:
+    - id: agent_builder
+      label: Agent Builder
+    - id: m365_copilot
+      label: Microsoft 365 Copilot
+    - id: copilot_studio
+      label: Copilot Studio
+    - id: foundry
+      label: Microsoft Foundry
+
+################################################################################
+# 質問
+################################################################################
+
+questions:
+
+  - id: q1
+    label: このエージェントを構築するのは誰ですか?
+    purpose: ペルソナ重みを設定し、後続の回答の解釈に影響します
+    prompt: ローコード ツールを使うメーカー向けのプラットフォームもあれば、プロの開発スキルを必要とするプラットフォームもあります。
+    options:
+      - id: q1a
+        label: ビジネス ユーザーまたは業務担当の専門家 — コーディング経験なし
+        scores:
+          agent_builder: 3
+          copilot_studio: 1
+          foundry: 0
+
+      - id: q1b
+        label: ローコード メーカーまたは IT プロフェッショナル — ドラッグ アンド ドロップ ツールや設定に慣れている
+        scores:
+          agent_builder: 1
+          copilot_studio: 3
+          foundry: 0
+
+      - id: q1c
+        label: プロの開発者 — コードを書いてソフトウェアを構築する
+        scores:
+          agent_builder: 0
+          copilot_studio: 2
+          foundry: 3
+
+      - id: q1d
+        label: データ サイエンティストまたは AI/ML エンジニア — AI モデルとデータ基盤を扱う
+        scores:
+          agent_builder: 0
+          copilot_studio: 0
+          foundry: 3
+
+  - id: q8
+    label: このエージェントを利用するのは誰ですか?
+    purpose: 外部向け利用はプラットフォーム選定に影響するハード制約です
+    prompt: このエージェントは組織内部のメンバーが利用しますか、それとも顧客やパートナーなどの外部ユーザーが利用しますか?
+    hard_rules:
+      - condition: option in [q8b]
+        effect: >
+          agent_builder = 0、m365_copilot = 0 に設定します。
+          Agent Builder には外部公開の手段がありません。
+          Microsoft 365 Copilot はテナント範囲内のみで利用可能です。
+    options:
+      - id: q8a
+        label: 社内の従業員のみ — 自社組織内の人々
+        scores:
+          agent_builder: 3
+          copilot_studio: 3
+          foundry: 1
+
+      - id: q8b
+        label: 外部ユーザー — 顧客、パートナー、または一般公開
+        scores:
+          agent_builder: 0
+          copilot_studio: 3
+          foundry: 3
+        hard_rule_trigger: true
+
+      - id: q8d
+        label: まだ決まっていない
+        scores:
+          agent_builder: 2
+          copilot_studio: 2
+          foundry: 1
+
+  - id: q2
+    label: ユーザーはどこでこのエージェントを利用しますか?
+    purpose: デプロイ先のサーフェスはハード制約になることが多いです
+    prompt: 日々の業務でユーザーがエージェントにアクセスしたり利用したりする場所を考えてください。
+    options:
+      - id: q2a
+        label: Microsoft 365 アプリ内 — Teams、Copilot、SharePoint、または Outlook
+        scores:
+          agent_builder: 3
+          copilot_studio: 3
+          foundry: 1
+
+      - id: q2b
+        label: 自社で構築するカスタム アプリ — 独自の Web サイトやモバイル アプリ
+        scores:
+          agent_builder: 0
+          copilot_studio: 3
+          foundry: 2
+
+      - id: q2c
+        label: バックグラウンドで自動実行 — 人との会話ではなくイベントによって起動
+        scores:
+          agent_builder: 0
+          copilot_studio: 2
+          foundry: 3
+
+      - id: q2d
+        label: 複数の場所、またはまだ決まっていない
+        scores:
+          agent_builder: 1
+          copilot_studio: 3
+          foundry: 2
+
+  - id: q4
+    label: このエージェントには何をさせたいですか?
+    purpose: Copilot Studio と Foundry を最も明確に分ける要素です
+    prompt: このエージェントにどのような種類の作業をさせたいですか? 想定する中で最も高度なタスクに近い選択肢を選んでください。
+    hard_rules:
+      - condition: option == q4d
+        effect: >
+          foundry = 3 に設定し、agent_builder と m365_copilot は
+          他の回答に関係なく上限を 0 にします。
+    options:
+      - id: q4a
+        label: 1 回のやり取りで質問に答える — Q&A、情報の検索、要約
+        scores:
+          agent_builder: 3
+          copilot_studio: 3
+          foundry: 1
+
+      - id: q4b
+        label: 双方向の会話を行い、文脈を記憶する
+        scores:
+          agent_builder: 2
+          copilot_studio: 3
+          foundry: 2
+
+      - id: q4c
+        label: 複数ステップのタスクを完了する — プロセスに従い、複数のシステムを確認し、フォーム送信やレコード更新などのアクションを実行する
+        scores:
+          agent_builder: 0
+          copilot_studio: 3
+          foundry: 3
+
+      - id: q4d
+        label: 複雑なワークフローを管理する — 複数エージェントの連携や長時間実行プロセスを扱う
+        scores:
+          agent_builder: 0
+          copilot_studio: 1
+          foundry: 3
+        hard_rule_trigger: true
+
+  - id: q3
+    label: このエージェントはどのような情報にアクセスする必要がありますか?
+    purpose: グラウンディングの要件は選択肢を急速に絞り込みます
+    prompt: エージェントが必要とする情報は現在どこに存在していますか? 情報が存在する場所に最も近い選択肢を選んでください。
+    options:
+      - id: q3a
+        label: Microsoft 365 内のコンテンツ — SharePoint、OneDrive、Teams、Outlook など
+        scores:
+          agent_builder: 3
+          copilot_studio: 2
+          foundry: 0
+
+      - id: q3b
+        label: その他の業務システム — Salesforce、SAP、ServiceNow、または自社データベースなど
+        scores:
+          agent_builder: 1
+          copilot_studio: 3
+          foundry: 2
+
+      - id: q3c
+        label: 高度な、または専用のデータ ソース — データ ウェアハウス、大規模データ ストア、自社運用の AI 検索ツールなど
+        scores:
+          agent_builder: 0
+          copilot_studio: 1
+          foundry: 3
+
+      - id: q3d
+        label: 混在 — 一部は Microsoft 365、一部は他のシステム
+        scores:
+          agent_builder: 1
+          copilot_studio: 3
+          foundry: 2
+
+################################################################################
+# スコアリング エンジン
+################################################################################
+
+scoring:
+
+  # ステップ 1 — ハード ルールは合計前に評価されます。
+  # 累積スコアに関係なくプラットフォームを上限または 0 にします。
+  # ハード ルールは選好ではなく、プラットフォームの実際の制限を表します。
+  hard_rule_evaluation: pre_sum
+  hard_rules:
+    q4d:
+      zero: [agent_builder, m365_copilot]
+      label: "複雑なエージェント オーケストレーション — Foundry の必須要件です"
+    q4c:
+      zero: [agent_builder]
+      label: "複数ステップのタスク — Agent Builder ではプロセスの遂行やシステム横断のアクションは実行できません"
+    q8b:
+      zero: [agent_builder, m365_copilot]
+      label: "外部ユーザー対象 — Agent Builder と M365 Copilot は外部に公開できません"
+    q2b:
+      zero: [agent_builder]
+      label: "カスタム アプリへの展開 — Agent Builder は Microsoft 365 内でのみ動作します"
+    q2c:
+      zero: [agent_builder]
+      label: "バックグラウンド実行 — Agent Builder にはイベント駆動や自律実行の機能がありません"
+    q3c:
+      zero: [agent_builder]
+      label: "高度なデータ ソース — Agent Builder は Microsoft 365 のデータにのみアクセスできます"
+  # ステップ 2 — 回答された全質問で生スコアを合計します。
+  raw_score_max: 15  # 5 問 × 最大スコア 3
+
+  # ステップ 2.5 — ペルソナ選好: 特定のペルソナが選ばれたときに、
+  # あるプラットフォームを別のプラットフォームよりも確実に上位に押し上げる
+  # ソフト オーバーライド。ハード ルールと異なりスコアは保持され、
+  # オーバーライドの理由がメッセージとして表示されます。
+  persona_preferences:
+    - when:
+        q1: q1d
+      prefer: copilot_studio
+      over: agent_builder
+      rationale: >
+        データ サイエンティストや AI/ML エンジニアには、Agent Builder よりも Copilot Studio を推奨します。
+        Copilot Studio はカスタム AI モデル統合、VS Code 拡張機能によるコード ファーストの開発、
+        より柔軟なオーケストレーションをサポートしており、これらは Agent Builder には備わっていません。
+
+  # ステップ 3 — 生スコアを推奨の強さにマッピングします。
+  recommendation_thresholds:
+    - min: 12
+      max: 15
+      label: 非常に適している
+      description: このプラットフォームはすべての観点で要件と強く一致しています。
+    - min: 8
+      max: 11
+      label: よく適合
+      description: このプラットフォームは、わずかなトレードオフはあるものの、要件のほとんどを満たします。
+    - min: 4
+      max: 7
+      label: 部分的に適合
+      description: このプラットフォームはシナリオに対応可能ですが、回避策が必要になる場合があります。
+    - min: 0
+      max: 3
+      label: 推奨されません
+      description: このプラットフォームはこのシナリオの要件を満たす可能性が低いです。
+
+  # ステップ 5 — 同点処理: 補完的なペアとして両方を表示します。
+  tie_handling:
+    threshold_points: 2
+    present_as: complementary_pair
+    # ペルソナ ベースのタイブレーカー — 同点時に特定の回答により
+    # 一方のプラットフォームが優位になる場合、valid_pairs より前に適用されます。
+    tiebreakers:
+      - when:
+          q1: q1c
+        platforms: [agent_builder, copilot_studio]
+        prefer: copilot_studio
+        rationale: >
+          構築者がプロの開発者でスコアが同じ場合は、Copilot Studio の方が適しています。
+          Copilot Studio は VS Code 拡張機能によるコード ファースト オーサリングをサポートしますが、
+          Agent Builder はノーコードのみです。
+      - when:
+          q1: q1d
+        platforms: [copilot_studio, foundry]
+        prefer: copilot_studio
+        rationale: >
+          構築者がデータ サイエンティストや AI/ML エンジニアでスコアが同じ場合は、Copilot Studio を優先します。
+          Copilot Studio は本番運用エージェントまでの最短経路を提供し、Foundry はより深いカスタム
+          オーケストレーションに適しています。
+    valid_pairs:
+      - platforms: [copilot_studio, foundry]
+        rationale: Copilot Studio で構築し、Foundry のカスタム コードで拡張します。
+      - platforms: [m365_copilot, copilot_studio]
+        rationale: エンド ユーザー向けには Microsoft 365 Copilot、カスタマイズや拡張には Copilot Studio。
+      - platforms: [agent_builder, m365_copilot]
+        rationale: Microsoft 365 ネイティブなエージェントには Agent Builder、より広範な拡張には Microsoft 365 Copilot。
+
+  # 質問間の矛盾注記 — 回答の組み合わせが論理的に矛盾している場合に
+  # コンテキスト バナーとして表示されます。
+  cross_question_notes:
+    - when:
+        q2: q2c
+        q4: q4a
+      note: >
+        バックグラウンドのイベント駆動型エージェントを選択されましたが、用途はシンプルな Q&A になっています。
+        バックグラウンド エージェントは通常、ユーザーの質問に答えるのではなくイベントを自動処理します。
+        エージェントがイベント駆動なのか会話型なのかを再検討してください。
+    - when:
+        q8: q8b
+        q2: q2a
+      note: >
+        外部ユーザーを選択していますが、Microsoft 365 アプリ内での利用を希望しています。
+        外部ユーザーは通常、組織の Teams、SharePoint、Outlook にアクセスできません。
+        外部ユーザーに届けるには、カスタムの Web 展開が必要になる可能性があります。
+    - when:
+        q1: q1a
+        q4: q4d
+      note: >
+        複雑なマルチ エージェント オーケストレーションは、通常プロの開発スキルを必要とします。
+        開発チームとの連携を検討するか、ご自身の経験レベルに合ったシンプルな
+        タスク種別を選択することを検討してください。
+    - when:
+        q1: q1a
+        q3: q3c
+      note: >
+        データ ウェアハウスや AI 検索ツールなどの高度なデータ ソースは、通常設定に技術的専門知識を必要とします。
+        IT チームや開発チームに、エージェントのデータ アクセス設定を支援してもらえるか確認してください。
+
+  # 勝者ペルソナ ミスマッチ注記 — 推奨プラットフォームが構築者ペルソナと
+  # 合わない場合に表示されます。
+  winner_persona_notes:
+    - winner: foundry
+      persona: q1a
+      note: >
+        Microsoft Foundry はこのシナリオに適したプラットフォームですが、プロの開発スキルと
+        Azure に関する専門知識が必要です。エージェントの構築と運用には、
+        開発チームとの協業を検討してください。
+
+################################################################################
+# 推奨コピー
+################################################################################
+
+recommendations:
+
+  agent_builder:
+    headline: Agent Builder
+    description: コードを書かずに、既存の Microsoft 365 ファイルやデータを使ってシンプルなエージェントを数分で作成できます
+    resources_url: https://microsoft.github.io/agent-resources/m365-copilot/#agent-builder
+    scoring_summary: Microsoft 365 内で完結するノーコードのシナリオに最適です。
+    exploration_best_for: Microsoft 365 内で完結するノーコード エージェント
+    exploration_summary: >
+      コードを書かずに、SharePoint や OneDrive にあるデータを使ってエージェントを作成したい場合に最適です。
+      チーム向けのシンプルな Q&A、要約、情報検索エージェントを必要とするビジネス ユーザーに向いています。
+    summary: >
+      コードを書かずに Microsoft 365 内で直接エージェントを構築したい
+      ビジネス ユーザーにとっての最適な出発点です。
+    best_for:
+      - Microsoft 365 の中で作業するノーコードの制作者
+      - SharePoint や OneDrive に根差した社内限定のエージェント
+      - シンプルな Q&A、要約、情報検索のシナリオ
+    watch_out_for:
+      - 組織外の人とは共有できません
+      - Microsoft 365 (SharePoint、OneDrive など) に保存されたデータしか利用できません
+      - カスタム ロジックや外部システム連携には向きません
+      - 評価やテストのツールはありません — 品質確認は手動です
+      - ライフサイクル管理がありません — バージョン管理、環境分離、CI/CD はありません
+      - 可観測性が限定的 — エージェントの挙動や利用状況の可視性が限られます
+    templates:
+      - label: キャリア コーチ
+        description: 個別化されたキャリア開発プラン、スキル ギャップ分析、実践的なアドバイスを提供
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-career-coach
+      - label: コーポレート コミュニケーション クラフター
+        description: ブランドに沿った社内外コミュニケーション — お知らせ、ニュースレター、経営層向け更新情報
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-corporate-communications
+      - label: カスタマー インサイト アシスタント
+        description: 業界、優先事項、経営陣、競合を含む詳細な顧客プロファイルを作成
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-customer-insight
+      - label: アイデア コーチ
+        description: 創造的なエクササイズを通じてアイデアを発展・洗練させるガイド付きブレインストーミング
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-idea-coach
+      - label: 面接質問アシスタント
+        description: 役職と職務記述書に基づき、質の高い面接質問をカスタムで生成
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-interview-questions
+      - label: ラーニング コーチ
+        description: 個々の知識ギャップに合わせた体系的な学習プランとトピック要約
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-learning-coach
+      - label: ミーティング コーチ
+        description: 効果的な会議運営のための構造化アジェンダ、役割分担、リアルタイム ガイダンス
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-meeting-coach
+      - label: プロンプト コーチ
+        description: インタラクティブなフィードバックを通じて、構造化された Copilot プロンプトの作成をガイド
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-prompt-coach
+      - label: 提案依頼 (RFP) アシスタント
+        description: 既存の提案コンテンツやテンプレートから、カスタマイズされた RFP 回答ドラフトを生成
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-rfp-assistant
+      - label: クイズ チューター
+        description: トレーニング コンテンツに基づくインタラクティブなクイズで、学習定着を支援
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-quiz-tutor
+      - label: スクラム アシスタント
+        description: スクラム セレモニー、バックログ管理、アジャイル ベスト プラクティスに関するリアルタイム ガイダンス
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-scrum-assistant
+      - label: テキスト翻訳アシスタント
+        description: テキストを翻訳し、ビジネス向けにトーンを調整し、文章の質を向上
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-text-translator
+      - label: ライティング コーチ
+        description: 明瞭さ、整合性、文法、トーンについて詳細なフィードバックで文章品質を向上
+        url: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-template-writing-coach
+
+  m365_copilot:
+    headline: Microsoft 365 Copilot
+    description: Teams、Outlook、SharePoint などの Microsoft 365 アプリに組み込まれた AI アシスタント — Copilot Cowork による自律的な複数ステップのタスク自動化も利用可能です
+    resources_url: https://microsoft.github.io/agent-resources/m365-copilot/
+    scoring_summary: Microsoft 365 に組み込まれた Copilot 機能で要件の大半を満たせるシナリオに適しています。
+    exploration_best_for: Microsoft 365 全体に組み込まれた AI + Copilot Cowork
+    exploration_summary: >
+      自律的に複数ステップのタスクを実行する Copilot Cowork に加え、
+      Researcher、Analyst、Facilitator、Interpreter などの Microsoft 公式エージェントを
+      Teams、Outlook、SharePoint ほか Microsoft 365 アプリに組み込んで提供します。
+      組み込み機能で要件の大半をカバーできる場合に最適です。
+    summary: >
+      Microsoft 365 Copilot の組み込み機能で要件の大半が満たせる場合に最適です。
+      Copilot Cowork を使えば、Outlook、Teams、Word などをまたぐ
+      複数ステップのタスクを委任できます。
+    first_party_agents:
+      - label: Copilot Cowork
+        description: Microsoft 365 全体で複数ステップのタスクを自律実行 — 会議準備、スケジュール管理、状況報告、アプリ横断のワークフローを委任可能 (Frontier プレビュー)
+        url: https://learn.microsoft.com/microsoft-365/copilot/cowork/
+      - label: Copilot for Sales
+        description: Teams、Outlook、CRM アプリでの営業担当者の生産性向上
+        url: https://learn.microsoft.com/microsoft-sales-copilot/
+      - label: Copilot for Service
+        description: サポート チャネル全体でカスタマー サービス担当者を支援
+        url: https://learn.microsoft.com/microsoft-copilot-service/
+      - label: Copilot for Finance
+        description: Excel と Outlook 上での財務ワークフロー、分析、照合
+        url: https://learn.microsoft.com/copilot/finance/
+      - label: 従業員セルフ サービス エージェント
+        description: Teams 内で人事・IT のセルフ サービス — ポリシー、FAQ、申請対応
+        url: https://learn.microsoft.com/copilot/microsoft-365/employee-self-service/overview
+      - label: SharePoint エージェント
+        description: 特定の SharePoint サイトやドキュメント ライブラリに根差した Q&A
+        url: https://support.microsoft.com/office/get-started-with-sharepoint-agents-69e2faf9-2c1e-4baa-8305-23e625021bcf
+      - label: Facilitator エージェント
+        description: Teams での会議ファシリテーション、リアルタイムのメモ作成、アクション アイテム抽出
+        url: https://learn.microsoft.com/microsoftteams/facilitator-teams
+      - label: Researcher エージェント
+        description: Web と Microsoft 365 の情報を統合し、深い調査レポートやコンテンツを生成
+        url: https://techcommunity.microsoft.com/blog/microsoft365copilotblog/researcher-agent-in-microsoft-365-copilot/4397186
+      - label: Analyst エージェント
+        description: Python を使って複雑なデータを分かりやすいインサイト、チャート、可視化に変換
+        url: https://techcommunity.microsoft.com/blog/microsoft365copilotblog/analyst-agent-in-microsoft-365-copilot/4397191
+      - label: Interpreter エージェント
+        description: Teams 会議で 9 言語に対応したリアルタイム音声通訳
+        url: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+      - label: プロジェクト マネージャー エージェント
+        description: Planner 上でプロジェクト計画作成、タスク追跡、進捗報告を自動化 (プレビュー)
+        url: https://aka.ms/agents/ProjectManagerDocs
+      - label: チャネル エージェント
+        description: Teams チャネルの会話要約、タスク管理、生産性向上を担うチャネル専門家 (プレビュー)
+        url: https://support.microsoft.com/office/get-started-with-channel-agent-for-teams-channels-b85945cf-deef-4f1e-9db1-66e1a23b6a65
+      - label: コミュニティ エージェント
+        description: Viva Engage 上の組織コミュニティ全体で知識共有を加速し専門知識を可視化 (プレビュー)
+        url: https://learn.microsoft.com/viva/engage/ai-technology-with-viva-engage/agents-community-network-deployment-config
+
+  copilot_studio:
+    headline: Copilot Studio
+    description: 他の業務システムに接続し、プロセスを自動化し、Web サイト、Teams などをまたいで動作するエージェントを構築します
+    resources_url: https://microsoft.github.io/agent-resources/copilot-studio/
+    scoring_summary: 外部システムと連携するエージェントを構築するための、最も柔軟なローコード選択肢です。
+    exploration_best_for: 外部システムに接続するローコード エージェント
+    exploration_summary: >
+      Microsoft 365 の枠を超えるエージェントが必要な場合に最適です。
+      1,400 以上の組み込みコネクタで CRM、データベース、外部 API と連携できます。
+      マルチターンの会話体験を構築する IT プロやメーカーに向いています。
+    summary: >
+      大規模なコーディングなしでエージェントを構築するための、最も柔軟な選択肢です。
+      外部システムとの連携、Web サイトや Teams への展開、業務プロセスの自動化が可能です。
+    best_for:
+      - ローコード メーカーおよび IT プロフェッショナル
+      - 外部 API、CRM、ERP、データベースと接続するエージェント — 1,400 以上の組み込みコネクタに加え MCP サーバーもサポート
+      - エージェント同士の連携 — 別のエージェントをツールとして呼び出し可能
+      - マルチターンの会話体験
+      - 社内外どちらにも展開可能
+      - 品質スコアリングとグラウンディング検出を備えた組み込みの評価テスト セット
+    watch_out_for:
+      - 複雑な ML パイプラインやカスタム モデルの学習には Foundry が必要です
+      - 長時間実行のマルチ エージェント オーケストレーションには Foundry の方が適しています
+      - モデル選択はキュレーションされた一覧に限定 — BYO モデルは不可
+      - ユーザー単位の長期記憶やパーソナライゼーションはありません
+    persona_tips:
+      q1c: >
+        🛠️ <strong>開発者向けヒント:</strong>
+        <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-overview" target="_blank" rel="noopener noreferrer">Copilot Studio 用の VS Code 拡張機能</a>
+        を使えば、YAML で Copilot Studio エージェントを構築できます
+
+  foundry:
+    headline: Microsoft Foundry
+    description: 独自の AI モデルを持ち込み、技術スタックを完全に制御しながら、高度にカスタマイズされたエージェントを構築するための開発者向けプラットフォームです
+    resources_url: https://microsoft.github.io/agent-resources/microsoft-foundry/
+    scoring_summary: 完全な技術的コントロール、カスタム モデル、または厳格なコンプライアンスが必要な場合の最適解です。
+    exploration_best_for: カスタム AI モデルを使うフル コード エージェント
+    exploration_summary: >
+      チームに完全な技術的コントロールが必要な場合に最適です。独自の AI モデルを持ち込み、
+      複雑なマルチ エージェント システムを運用し、厳しい規制要件にも対応できます。
+      プロの開発者や ML エンジニア向けに設計されています。
+    summary: >
+      チームに完全な技術的コントロールが必要な場合の最適解です。独自の AI モデルを持ち込み、
+      複雑なマルチ エージェント システムを運用し、厳しい規制要件にも対応できます。
+    best_for:
+      - プロの開発者および ML エンジニア
+      - 独自の AI モデルを利用、または既存モデルのファインチューニング
+      - サービスとしてのメモリ — ユーザー単位の長期パーソナライズ、スコープを設定可能 (ユーザー / チーム / 組織レベル)
+      - フル評価スイート — 自動評価、人手評価、敵対的レッド チーミング
+      - フル ライフサイクル管理 — Git 統合、CI/CD パイプライン、ネイティブ バージョニングが第一級の概念
+      - OpenTelemetry と App Insights の統合によるエンドツーエンドの可観測性
+      - Copilot Studio と Foundry 両方のエージェントをまたいでオーケストレーションできるエージェント フレームワーク
+      - きめ細かいコスト制御、レート制限、利用ポリシーのための AI ゲートウェイ
+      - 複数のエージェントが連携して共有された進捗を管理するシステム
+      - 厳格なコンプライアンス要件 (医療、政府機関、データ所在地規制など)
+      - 独自に構築したアプリケーションに組み込まれたエージェント
+    watch_out_for:
+      - 実装の複雑さが高く、価値実現までの時間が長い傾向
+      - Azure の専門知識と開発リソースが必要
+      - 標準的な Microsoft 365 ネイティブ シナリオやローコード シナリオには過剰
+
+################################################################################
